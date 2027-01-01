@@ -1,0 +1,64 @@
+/* Humemoria のページ。外の書体・解析・クッキーは使わない
+   色は、ゲームのアイコンから：海の青緑（リンク）・露のついた朝の白緑（地）・かわらの濃い青緑（夜の地） */
+:root { color-scheme: light dark;
+  --bg: #f0f7f5; --ink: #10231f; --sub: #47605a; --line: #c4d7d1; --link: #07616f; --todo: #ffd94a; --todo-ink: #2b1d00; }
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #0c1817; --ink: #e4f0ec; --sub: #a0b8b1; --line: #28443f; --link: #84d3da; } }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.85 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif; overflow-wrap: anywhere; }
+:lang(en) { line-height: 1.65; }
+.in { max-width: 60rem; margin: 0 auto; padding: 0 1.25rem; }
+a { color: var(--link); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+.skip { position: absolute; left: -99rem; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--bg); padding: .5rem 1rem; }
+
+header .in { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; padding-top: 1rem; padding-bottom: .5rem; }
+.name { display: flex; align-items: center; gap: .6rem; min-height: 44px; margin-right: auto; font-weight: 700; color: inherit; text-decoration: none; }
+.name img { width: 32px; height: 32px; border-radius: 7px; }
+header p { margin: 0; }
+header p > * { display: inline-flex; align-items: center; min-height: 44px; }
+
+h1, .lead { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", ui-serif, Georgia, serif; font-weight: 600; text-wrap: balance; word-break: auto-phrase; }
+h1 { font-size: clamp(1.7rem, 1.3rem + 2vw, 2.6rem); line-height: 1.35; margin: 2.25rem 0 .25rem; }
+.lead { font-size: clamp(1.2rem, 1.05rem + .8vw, 1.55rem); line-height: 1.65; margin: 1rem 0; }
+.date { color: var(--sub); margin: 0; font-size: .9rem; }
+.top { padding-bottom: 2rem; }
+.top p:not(.lead):not(.date), section p { margin: 0 0 .9em; }
+.top .mail { font-size: 1.15rem; }
+h2 { font-size: 1.12rem; line-height: 1.5; margin: 0 0 .5rem; }
+h3 { font-size: 1rem; line-height: 1.6; margin: 1.6rem 0 .15rem; }
+h3:first-child { margin-top: 0; }
+section { border-top: 1px solid var(--line); padding: 1.6rem 0 1.1rem; }
+ul { margin: 0 0 .9em; padding-left: 1.2em; }
+li { margin: .2em 0; }
+li:first-child { margin-top: 0; }
+li::marker { color: var(--link); }
+
+dl { margin: 0; border-bottom: 1px solid var(--line); }
+dl > div { border-top: 1px solid var(--line); padding: .9rem 0; }
+dt { font-weight: 700; }
+dd { margin: .1rem 0 0; }
+
+mark { background: var(--todo); color: var(--todo-ink); font-weight: 700; padding: .1em .35em; border-radius: 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+.hero img { width: 7.5rem; height: auto; border-radius: 22%; display: block; margin-top: 1.5rem; }
+.hero h1 { margin-top: 1.25rem; }
+
+footer { border-top: 1px solid var(--line); margin-top: 2rem; padding: 1rem 0 3rem; color: var(--sub); font-size: .95rem; }
+footer ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+footer li { margin: 0; }
+footer li a { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (min-width: 48rem) {
+  section { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 0 2.5rem; padding: 2rem 0 1.4rem; }
+  .top > .body { max-width: 42rem; }
+  dl > div { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 0 2.5rem; }
+  dd { margin: 0; }
+  .hero { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 0 2.5rem; align-items: center; padding: 3rem 0; }
+  .hero img { width: 100%; margin: 0; }
+  .hero h1 { margin-top: 0; }
+}
+@media print { header p, footer { display: none; } }
